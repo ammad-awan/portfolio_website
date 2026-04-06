@@ -16,6 +16,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### Portfolio (`artifacts/portfolio`) — previewPath: `/`
+Personal portfolio website for Muhammad Hamza, Junior MERN Stack Developer.
+- **Stack**: React + Vite, TailwindCSS, Framer Motion, next-themes, lucide-react, react-icons
+- **Features**: Dark/light mode, sticky nav, smooth scroll, animated hero with typing effect, sections: Hero, About, Experience (OZ Developers), Projects (Interconnector, Multi-vendor e-commerce, etc.), Skills, Education, Contact
+- **No backend** — pure frontend presentation site
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
