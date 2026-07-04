@@ -1,35 +1,35 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Code2, Database, Layout, Server } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function About() {
   const stats = [
-    { label: "Full-stack Projects", value: "3+" },
-    { label: "Internship", value: "1" },
-    { label: "Technologies", value: "10+" },
+    { label: "Full-stack Projects", value: "4+" },
+    { label: "Professional Experiences", value: "2" },
+    { label: "Technologies", value: "12+" },
     { label: "Lines of Code", value: "10k+" },
   ];
 
   const features = [
     {
-      icon: <Layout className="w-6 h-6 text-primary" />,
+      icon: <Layout className="w-6 h-6 text-[#2563eb] dark:text-[#60a5fa]" />,
       title: "Frontend Development",
-      description: "Building responsive, accessible, and interactive user interfaces using React, TailwindCSS, and modern JS/TS."
+      description: "Building polished, responsive, and accessible interfaces with React and modern UI practices."
     },
     {
-      icon: <Server className="w-6 h-6 text-secondary" />,
+      icon: <Server className="w-6 h-6 text-[#7c3aed] dark:text-[#c4b5fd]" />,
       title: "Backend Development",
-      description: "Creating robust RESTful APIs and server logic using Node.js and Express."
+      description: "Designing secure APIs and server-side logic with Node.js, Express, and clean architecture."
     },
     {
-      icon: <Database className="w-6 h-6 text-accent" />,
+      icon: <Database className="w-6 h-6 text-[#0f766e] dark:text-[#5eead4]" />,
       title: "Database Design",
-      description: "Modeling data and optimizing queries with MongoDB and basic PostgreSQL."
+      description: "Structuring scalable data models and efficient queries across MongoDB and SQLite."
     },
     {
-      icon: <Code2 className="w-6 h-6 text-primary" />,
+      icon: <Code2 className="w-6 h-6 text-[#ea580c] dark:text-[#fdba74]" />,
       title: "Clean Code",
-      description: "Writing maintainable, scalable, and well-documented code following best practices."
+      description: "Writing maintainable, testable, and production-ready code with attention to detail."
     }
   ];
 
@@ -57,13 +57,13 @@ export default function About() {
             <h3 className="text-2xl font-semibold mb-6">Passionate Developer & Problem Solver</h3>
             <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
               <p>
-                I'm a Junior MERN Stack Developer currently honing my skills as an intern at OZ Developers. I specialize in building dynamic, end-to-end web applications that solve real-world problems.
+                I'm a MERN stack developer based in Pakistan, currently working onsite at OZ Developers and building practical web applications that solve real business problems.
               </p>
               <p>
-                My journey in tech is driven by a deep curiosity and a relentless desire to learn. I don't just write code; I craft digital experiences. Whether it's designing a complex database schema in MongoDB, building a robust API with Express, or creating a seamless, interactive UI with React, I am committed to delivering high-quality products.
+                My work blends thoughtful interface design with solid backend engineering. I enjoy shaping clean user experiences, building dependable APIs, and organizing data in ways that stay simple to maintain as products grow.
               </p>
               <p>
-                I thrive in collaborative environments, embrace Agile methodologies, and am always eager to tackle new challenges and contribute to impactful projects.
+                I value collaboration, clear communication, and continuous improvement, and I bring that mindset into every project I join.
               </p>
             </div>
 
@@ -87,7 +87,7 @@ export default function About() {
             {features.map((feature, index) => (
               <Card key={index} className="bg-card/50 backdrop-blur border-border/50 hover:border-primary/50 transition-colors">
                 <CardContent className="p-6">
-                  <div className="p-3 bg-muted rounded-lg inline-block mb-4">
+                  <div className="p-3 bg-muted/70 rounded-lg inline-flex items-center justify-center mb-4 border border-border/50">
                     {feature.icon}
                   </div>
                   <h4 className="text-lg font-semibold mb-2">{feature.title}</h4>

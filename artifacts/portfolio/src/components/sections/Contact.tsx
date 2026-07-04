@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, Github, Linkedin, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,8 +13,7 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call
+
     setTimeout(() => {
       setIsSubmitting(false);
       (e.target as HTMLFormElement).reset();
@@ -51,7 +50,7 @@ export default function Contact() {
           >
             <div className="glass-card p-8 rounded-2xl h-full border-border/50">
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-              
+
               <div className="space-y-6">
                 <div className="flex items-start">
                   <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary mr-4 shrink-0">
@@ -59,31 +58,29 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="text-sm font-medium text-muted-foreground mb-1">Email</h4>
-                    <a href="mailto:hamza@example.com" className="text-lg font-semibold hover:text-primary transition-colors">
-                      hamza@example.com
+                    <a href="mailto:ammadawan.dev@gmail.com" className="text-lg font-semibold hover:text-primary transition-colors">
+                      ammadawan.dev@gmail.com
                     </a>
                   </div>
                 </div>
-                
+
                 <div className="flex items-start">
                   <div className="flex items-center justify-center w-12 h-12 rounded-full bg-secondary/10 text-secondary mr-4 shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-medium text-muted-foreground mb-1">Location</h4>
-                    <p className="text-lg font-semibold">
-                      Pakistan (Remote available)
-                    </p>
+                    <p className="text-lg font-semibold">Lahore, Punjab, Pakistan</p>
                   </div>
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-border/50">
                   <h4 className="text-sm font-medium text-muted-foreground mb-4">Connect with me</h4>
                   <div className="flex space-x-4">
-                    <a href="https://github.com/hamza-dev" target="_blank" rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300">
+                    <a href="https://github.com/ammad-awan" target="_blank" rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-muted hover:bg-primary hover:text-primary-foreground transition-all duration-300">
                       <Github className="w-5 h-5" />
                     </a>
-                    <a href="https://linkedin.com/in/hamza-dev" target="_blank" rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-muted hover:bg-secondary hover:text-secondary-foreground transition-all duration-300">
+                    <a href="https://linkedin.com/in/ammad-u-din-01432a3b6" target="_blank" rel="noreferrer" className="flex items-center justify-center w-10 h-10 rounded-full bg-muted hover:bg-secondary hover:text-secondary-foreground transition-all duration-300">
                       <Linkedin className="w-5 h-5" />
                     </a>
                   </div>
@@ -103,23 +100,23 @@ export default function Contact() {
                 <label htmlFor="name" className="text-sm font-medium">Name</label>
                 <Input id="name" required placeholder="John Doe" className="bg-background/50 border-border/50 focus-visible:ring-primary" />
               </div>
-              
+
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium">Email</label>
                 <Input id="email" type="email" required placeholder="john@example.com" className="bg-background/50 border-border/50 focus-visible:ring-primary" />
               </div>
-              
+
               <div className="space-y-2">
                 <label htmlFor="message" className="text-sm font-medium">Message</label>
-                <Textarea 
-                  id="message" 
-                  required 
-                  placeholder="How can I help you?" 
+                <Textarea
+                  id="message"
+                  required
+                  placeholder="How can I help you?"
                   rows={5}
-                  className="bg-background/50 border-border/50 focus-visible:ring-primary resize-none" 
+                  className="bg-background/50 border-border/50 focus-visible:ring-primary resize-none"
                 />
               </div>
-              
+
               <Button type="submit" disabled={isSubmitting} className="w-full h-12 text-base font-medium group">
                 {isSubmitting ? (
                   "Sending..."

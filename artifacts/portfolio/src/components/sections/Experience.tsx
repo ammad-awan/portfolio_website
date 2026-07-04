@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import { Briefcase, Calendar, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -7,15 +7,29 @@ export default function Experience() {
     {
       company: "OZ Developers",
       role: "Junior MERN Stack Developer Intern",
-      date: "January 2026 – Present",
-      location: "Pakistan (Remote/On-site)",
+      date: "January 2026 - Present",
+      location: "Onsite",
       responsibilities: [
         "Developing full-stack web applications using the MERN stack (MongoDB, Express.js, React.js, Node.js)",
         "Building scalable and secure RESTful APIs with Express.js and Node.js",
-        "Creating responsive, accessible React.js frontends with modern UI libraries and TailwindCSS",
+        "Creating responsive, accessible React.js frontends with modern UI libraries",
         "Working with MongoDB for efficient data modeling, aggregation, and complex queries",
         "Collaborating closely with senior developers in Agile sprints to deliver features on time",
         "Participating actively in code reviews and implementing feedback to improve code quality"
+      ]
+    },
+    {
+      company: "Cyberpulse Institute of Technology",
+      role: "META Backend Development Course",
+      date: "September 1, 2024 - November 30, 2024",
+      location: "Onsite",
+      responsibilities: [
+        "Completed comprehensive backend development training through the NAVTTC META course",
+        "Mastered Node.js and Express.js for building robust server-side applications",
+        "Learned advanced database design and optimization techniques",
+        "Implemented RESTful API development best practices and patterns",
+        "Practiced authentication and authorization systems with JWT",
+        "Developed real-world projects applying learned concepts and technologies"
       ]
     }
   ];
@@ -44,13 +58,11 @@ export default function Experience() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="relative pl-8 md:pl-0"
             >
-              {/* Timeline Line (Mobile) */}
               <div className="md:hidden absolute left-[15px] top-0 bottom-0 w-0.5 bg-border" />
-              
+
               <Card className="glass-card overflow-hidden group">
-                {/* Accent border top */}
                 <div className="h-1 w-full bg-gradient-to-r from-primary to-secondary" />
-                
+
                 <CardHeader className="pb-4">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
@@ -62,7 +74,7 @@ export default function Experience() {
                         {exp.company}
                       </div>
                     </div>
-                    
+
                     <div className="flex flex-col gap-2 text-sm text-muted-foreground">
                       <div className="flex items-center bg-muted/50 px-3 py-1 rounded-full w-fit md:ml-auto">
                         <Calendar className="w-4 h-4 mr-2 text-primary" />
@@ -75,7 +87,7 @@ export default function Experience() {
                     </div>
                   </div>
                 </CardHeader>
-                
+
                 <CardContent>
                   <ul className="space-y-3 mt-4">
                     {exp.responsibilities.map((resp, i) => (

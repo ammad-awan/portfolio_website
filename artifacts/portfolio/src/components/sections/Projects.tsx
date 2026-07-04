@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Github, ExternalLink, Code2 } from "lucide-react";
+﻿import { motion } from "framer-motion";
+import { Github, ExternalLink, UsersRound, Store, ReceiptText, Warehouse } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -7,39 +7,43 @@ export default function Projects() {
   const projects = [
     {
       title: "Interconnector",
-      subtitle: "Social Media Platform",
-      description: "A full-featured social media platform with user authentication, real-time interactions, and a modern feed system. Features include user profiles, post creation with media uploads, likes, comments, follow system, and notifications.",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "JWT", "Cloudinary", "TailwindCSS"],
-      github: "https://github.com/hamza-dev/interconnector",
-      live: "https://interconnector.vercel.app",
-      featured: true
+      subtitle: "Full-Stack Social Media Platform",
+      description: "A full-featured social platform with secure JWT authentication, real-time interactions, and a modern feed system. It includes dynamic profiles, post creation with media uploads, engagement metrics, follow relationships, and live notifications powered by Socket.io.",
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "JWT"],
+      github: "https://github.com/ammad-awan/interconnector--social-app",
+      live: null,
+      featured: true,
+      icon: <UsersRound className="w-6 h-6" />
     },
     {
       title: "Multi-Vendor E-Commerce",
-      subtitle: "Marketplace System",
-      description: "A comprehensive e-commerce platform supporting multiple vendors. Features include vendor dashboards, product management, cart & checkout, order tracking, payment integration, and admin controls.",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Stripe API", "Redux Toolkit", "TailwindCSS"],
-      github: "https://github.com/hamza-dev/multi-vendor-ecom",
+      subtitle: "Marketplace Platform",
+      description: "A comprehensive marketplace that supports multiple vendors with role-based access control. It covers vendor onboarding, product inventory management, shopping cart flows, secure checkout, order processing, and admin dashboards for monitoring sales and vendor activity.",
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Role-Based Access"],
+      github: "https://github.com/ammad-awan/multi-vendor-ecommerce-onboarding",
       live: null,
-      featured: true
+      featured: true,
+      icon: <Store className="w-6 h-6" />
     },
     {
-      title: "Task Management App",
-      subtitle: "Productivity Tool",
-      description: "A productivity app for managing tasks with team collaboration features. Drag-and-drop kanban board, task assignments, deadlines, priority levels, and real-time updates.",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "React Beautiful DnD"],
-      github: "https://github.com/hamza-dev/task-manager",
+      title: "Point of Sales (POS)",
+      subtitle: "Modern Retail Operations App",
+      description: "A modern POS application built with React and Vite for the frontend, and Express plus MongoDB for the backend. It includes secure JWT-backed login and signup, product and category management, customer management, shopping cart and checkout, order processing with sales records, dashboard analytics, responsive layouts, and API validation with error handling.",
+      techStack: ["React.js", "Vite", "Node.js", "Express.js", "MongoDB", "JWT", "bcrypt"],
+      github: "https://github.com/ammad-awan/pos_system",
       live: null,
-      featured: false
+      featured: false,
+      icon: <ReceiptText className="w-6 h-6" />
     },
     {
-      title: "Blog CMS",
-      subtitle: "Content Platform",
-      description: "A full-stack blogging platform with a built-in content management system. Rich text editor, category management, comment system, SEO-friendly URLs, and author dashboards.",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Quill.js", "JWT"],
-      github: "https://github.com/hamza-dev/blog-cms",
+      title: "Inventory Management System",
+      subtitle: "Professional Stock Management",
+      description: "A professional full-stack inventory management application built with Node.js, Express, React, Vite, and SQLite. It includes secure authentication with JWT, a dashboard with inventory statistics and low-stock alerts, product/category/supplier management, stock in and stock out transactions, search and filtering, and a responsive interface.",
+      techStack: ["React.js", "Vite", "Node.js", "Express.js", "SQLite", "JWT"],
+      github: "https://github.com/ammad-awan/inventory_management_system",
       live: null,
-      featured: false
+      featured: false,
+      icon: <Warehouse className="w-6 h-6" />
     }
   ];
 
@@ -47,9 +51,7 @@ export default function Projects() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
+      transition: { staggerChildren: 0.1 }
     }
   };
 
@@ -61,6 +63,9 @@ export default function Projects() {
       transition: { duration: 0.5 }
     }
   };
+
+  const githubButtonClassName =
+    "inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted/80 shadow-[0_6px_18px_rgba(0,0,0,0.12)] dark:shadow-[0_6px_18px_rgba(0,0,0,0.35)] ring-1 ring-border/40 text-muted-foreground hover:text-primary transition-colors";
 
   return (
     <section id="projects" className="py-24 relative">
@@ -89,15 +94,20 @@ export default function Projects() {
                 {project.featured && (
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-bl-full -z-10 group-hover:bg-primary/20 transition-colors" />
                 )}
-                
+
                 <CardHeader>
                   <div className="flex justify-between items-start mb-2">
                     <div className="p-2 bg-muted/50 rounded-lg text-primary">
-                      <Code2 className="w-6 h-6" />
+                      {project.icon}
                     </div>
                     <div className="flex gap-3">
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={githubButtonClassName}
+                        >
                           <Github className="w-5 h-5" />
                           <span className="sr-only">GitHub</span>
                         </a>
@@ -113,15 +123,17 @@ export default function Projects() {
                   <CardTitle className="text-2xl font-bold mt-4 group-hover:text-primary transition-colors">
                     {project.title}
                   </CardTitle>
-                  <div className="text-sm font-mono text-secondary mt-1">{project.subtitle}</div>
+                  <div className="text-sm font-mono text-gray-500 dark:text-gray-300 mt-1">
+                    {project.subtitle}
+                  </div>
                 </CardHeader>
-                
+
                 <CardContent className="flex-grow">
                   <p className="text-muted-foreground leading-relaxed">
                     {project.description}
                   </p>
                 </CardContent>
-                
+
                 <CardFooter className="pt-6 border-t border-border/30 flex flex-wrap gap-2">
                   {project.techStack.map((tech, i) => (
                     <Badge key={i} variant="secondary" className="bg-muted/50 text-muted-foreground hover:bg-muted font-mono text-xs">
@@ -137,3 +149,4 @@ export default function Projects() {
     </section>
   );
 }
+

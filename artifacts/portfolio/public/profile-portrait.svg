@@ -1,0 +1,58 @@
+﻿<svg width="900" height="1100" viewBox="0 0 900 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="130" y1="100" x2="770" y2="1020" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A" />
+      <stop offset="0.48" stop-color="#1D4ED8" stop-opacity="0.92" />
+      <stop offset="1" stop-color="#06B6D4" stop-opacity="0.96" />
+    </linearGradient>
+    <linearGradient id="frame" x1="228" y1="220" x2="672" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E2E8F0" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#94A3B8" stop-opacity="0.65" />
+    </linearGradient>
+    <linearGradient id="face" x1="326" y1="252" x2="574" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8D5C0" />
+      <stop offset="1" stop-color="#D39A7A" />
+    </linearGradient>
+    <linearGradient id="suit" x1="290" y1="560" x2="610" y2="970" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1120" />
+      <stop offset="1" stop-color="#1E293B" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(450 420) rotate(90) scale(420 420)">
+      <stop stop-color="#E0F2FE" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="1100" rx="72" fill="url(#bg)" />
+  <circle cx="220" cy="190" r="140" fill="#FFFFFF" fill-opacity="0.12" />
+  <circle cx="720" cy="220" r="120" fill="#FFFFFF" fill-opacity="0.1" />
+  <circle cx="650" cy="860" r="210" fill="#FFFFFF" fill-opacity="0.08" />
+  <circle cx="450" cy="440" r="350" fill="url(#glow)" />
+
+  <rect x="112" y="122" width="676" height="856" rx="54" fill="#0B1220" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <rect x="178" y="184" width="544" height="732" rx="44" fill="#0F172A" fill-opacity="0.55" stroke="#E2E8F0" stroke-opacity="0.15" />
+
+  <rect x="238" y="256" width="424" height="44" rx="22" fill="#E2E8F0" fill-opacity="0.1" />
+  <rect x="238" y="324" width="280" height="22" rx="11" fill="#E2E8F0" fill-opacity="0.12" />
+  <rect x="238" y="360" width="210" height="18" rx="9" fill="#E2E8F0" fill-opacity="0.08" />
+
+  <circle cx="450" cy="405" r="126" fill="url(#face)" />
+  <path d="M370 390c0-69 36-114 80-114s80 45 80 114c0 48-18 92-48 118-13 11-27 17-32 17s-19-6-32-17c-30-26-48-70-48-118Z" fill="#F7C8A8" />
+  <path d="M378 390c0-55 25-98 72-98s72 43 72 98c0 41-11 78-29 101-15 19-32 30-43 30s-28-11-43-30c-18-23-29-60-29-101Z" fill="#E8A98A" fill-opacity="0.92" />
+  <path d="M395 386c0-35 18-66 55-66s55 31 55 66c0 21-6 40-15 53-12 17-24 25-40 25s-28-8-40-25c-9-13-15-32-15-53Z" fill="#1F2937" fill-opacity="0.82" />
+  <circle cx="425" cy="408" r="7" fill="#F8FAFC" />
+  <circle cx="475" cy="408" r="7" fill="#F8FAFC" />
+  <path d="M424 438c8 8 16 12 26 12s18-4 26-12" stroke="#7C2D12" stroke-width="6" stroke-linecap="round" />
+  <path d="M360 372c8-32 32-57 90-57s82 25 90 57c-18 10-47 16-90 16s-72-6-90-16Z" fill="#111827" />
+  <path d="M336 478c12-37 36-61 74-72 12 13 27 21 40 21s28-8 40-21c38 11 62 35 74 72 18 54 16 124 16 218H320c0-94-2-164 16-218Z" fill="url(#suit)" />
+  <path d="M410 454h80l24 70-64 78-64-78 24-70Z" fill="#F8FAFC" />
+  <path d="M438 454h24l12 24-24 34-24-34 12-24Z" fill="#38BDF8" />
+  <path d="M350 580c22-52 60-86 100-86s78 34 100 86c17 41 28 100 28 180H322c0-80 11-139 28-180Z" fill="#111827" fill-opacity="0.92" />
+  <path d="M322 760h256" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="3" />
+  <path d="M338 812h224" stroke="#E2E8F0" stroke-opacity="0.16" stroke-width="3" />
+  <path d="M336 848h132" stroke="#E2E8F0" stroke-opacity="0.16" stroke-width="3" />
+  <rect x="242" y="706" width="416" height="202" rx="30" fill="#0F172A" fill-opacity="0.35" stroke="#E2E8F0" stroke-opacity="0.12" />
+
+  <text x="450" y="936" text-anchor="middle" fill="#F8FAFC" font-size="54" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700">Ammad u din</text>
+  <text x="450" y="984" text-anchor="middle" fill="#BFDBFE" font-size="24" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="500" letter-spacing="2">MERN STACK DEVELOPER</text>
+</svg>

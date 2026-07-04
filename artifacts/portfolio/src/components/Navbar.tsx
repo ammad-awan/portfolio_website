@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useTheme } from "./theme-provider";
@@ -37,120 +37,130 @@ export default function Navbar() {
     }
   };
 
+  const themeButtonLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+
   return (
-    <motion.nav
+    <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-border/50 shadow-sm"
-          : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <Link href="/" className="text-xl font-bold font-mono tracking-tighter gradient-text">
-              &lt;Hamza /&gt;
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3">
+        <div
+          className={`rounded-[1.6rem] border backdrop-blur-xl transition-all duration-300 ${
+            isScrolled
+              ? "border-border/60 bg-background/88 shadow-lg shadow-black/5 dark:shadow-black/30"
+              : "border-border/30 bg-background/70 shadow-md shadow-black/5"
+          }`}
+        >
+          <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+           <Link href="/" className="group flex items-center gap-3">
+              <div className="text-xl font-medium tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
+                <span className="font-mono">
+                  <span className="text-primary/80 group-hover:text-primary">{"<"}</span>
+                  <span className="mx-1 font-semibold">Ammad u din</span>
+                  <span className="text-primary/80 group-hover:text-primary">{" />"}</span>
+                </span>
+              </div>
             </Link>
-          </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            <div className="flex space-x-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
+            <div className="hidden md:flex md:items-center md:gap-3">
+              <div className="flex items-center gap-1 rounded-full border border-border/50 bg-muted/20 p-1">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => scrollToSection(e, link.href)}
+                    className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-background/80 hover:text-foreground"
+                  >
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={themeButtonLabel}
+                title={themeButtonLabel}
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="h-10 w-10 rounded-full border border-border/50 bg-background/75 text-muted-foreground shadow-sm hover:bg-muted hover:text-foreground"
+              >
+                {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              </Button>
+
+              <Button
+                onClick={(e) => {
+                  e.preventDefault();
+                  const elem = document.getElementById("contact");
+                  elem?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="ml-1 rounded-full bg-primary px-5 text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90"
+              >
+                Hire Me
+              </Button>
             </div>
-            
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="text-muted-foreground hover:text-primary"
-            >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </Button>
-            
-            <Button
-              onClick={(e) => {
-                e.preventDefault();
-                const elem = document.getElementById("contact");
-                elem?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
-              Hire Me
-            </Button>
+
+            <div className="flex items-center gap-2 md:hidden">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={themeButtonLabel}
+                title={themeButtonLabel}
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="h-10 w-10 rounded-full border border-border/50 bg-background/75 text-muted-foreground shadow-sm hover:bg-muted hover:text-foreground"
+              >
+                {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="h-10 w-10 rounded-full border border-border/50 bg-background/75 text-foreground shadow-sm hover:bg-muted"
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              >
+                {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center space-x-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="text-muted-foreground hover:text-primary"
-            >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-foreground"
-            >
-              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="border-t border-border/40 bg-background/95 md:hidden"
+              >
+                <div className="space-y-2 px-4 py-4 sm:px-6">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={(e) => scrollToSection(e, link.href)}
+                      className="block rounded-xl border border-border/40 bg-muted/20 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted/50"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                  <Button
+                    className="mt-2 w-full rounded-xl bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMobileMenuOpen(false);
+                      const elem = document.getElementById("contact");
+                      elem?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
+                    Hire Me
+                  </Button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/95 backdrop-blur-md border-b border-border"
-          >
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="block px-3 py-2 rounded-md text-base font-medium text-foreground hover:text-primary hover:bg-muted/50"
-                >
-                  {link.name}
-                </a>
-              ))}
-              <div className="pt-4 pb-2 px-3">
-                <Button 
-                  className="w-full bg-primary text-primary-foreground"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setIsMobileMenuOpen(false);
-                    const elem = document.getElementById("contact");
-                    elem?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                >
-                  Hire Me
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 }
